@@ -24,7 +24,17 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+        env:
+          HISAAB_KEYSTORE_B64: ${{ secrets.HISAAB_KEYSTORE_B64 }}
+          HISAAB_KEY_PASSWORD: ${{ secrets.HISAAB_KEY_PASSWORD }}
+        run: |
+          if [ -n "$HISAAB_KEYSTORE_B64" ]; then
+            echo "$HISAAB_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/hisaab.jks"
+            export HISAAB_KEYSTORE="$RUNNER_TEMP/hisaab.jks"
+          else
+            echo "No signing secret set; using a temporary key (updates will not install over old builds)."
+          fi
+          gradle assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
         with:

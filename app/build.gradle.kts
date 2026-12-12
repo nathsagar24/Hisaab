@@ -15,6 +15,20 @@ android {
         versionName = "1.0"
     }
 
+    // Fixed signing key (kept in GitHub secrets, never in the repo) so a new APK
+    // installs over the old one. Without it, the default debug key is used.
+    val ksPath = System.getenv("HISAAB_KEYSTORE")
+    if (ksPath != null && file(ksPath).exists()) {
+        signingConfigs {
+            getByName("debug") {
+                storeFile = file(ksPath)
+                storePassword = System.getenv("HISAAB_KEY_PASSWORD")
+                keyAlias = "hisaab"
+                keyPassword = System.getenv("HISAAB_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
