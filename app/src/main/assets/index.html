@@ -101,8 +101,7 @@ function waText(d){const du=dueOf(d),left=d.amt-paid(d),me=(S.waName||'').trim()
   const dueLine=du?(du.emi?'EMI of ':'Payment of ')+money(du.amt)+(du.date<today()?' was due on ':' is due on ')+fdate(du.date)+'.':'';
   if(!auto){let t='Hi '+d.person+', a friendly reminder: '+money(left)+' is still pending'+(d.date?' (lent on '+fdate(d.date)+')':'')+'.';if(dueLine)t+=' '+dueLine;return t+' Please let me know when you can pay. Thanks!'}
   return '\u{1F916} *Automated reminder – Hisaab app*\n\nHi '+d.person+', this is an automated message sent'+(me?' on behalf of *'+me+'*':'')+' through the Hisaab app.\n\n'
-   +(dueLine?'\u{1F4C5} '+dueLine+'\n':'')+'\u{1F4B0} Pending amount: *'+money(left)+'*'+(d.date?' (lent on '+fdate(d.date)+')':'')+'\n\n'
-   +'Please pay at your earliest, or reply'+(me?' to '+me:'')+' to agree on a new due date.\n\n_Sent by Hisaab · automated message_'}
+   +(dueLine?'\u{1F4C5} '+dueLine+'\n':'')+'\u{1F4B0} Pending amount: *'+money(left)+'*'+(d.date?' (lent on '+fdate(d.date)+')':'')}
 function waSettings(){modal('WhatsApp reminder message',[{k:'style',l:'Message style',o:['Automated message from Hisaab app','Personal message'],v:S.waAuto===false?'Personal message':'Automated message from Hisaab app'},{k:'name',l:'Your name shown in the message',v:S.waName||''}],v=>{S.waAuto=v.style[0]=='A';S.waName=v.name})}
 function waPreview(id){const d=S.given.find(x=>x.id==id);if(!d)return;$('#m').innerHTML=`<div class="sheet"><h3>Message preview</h3><pre style="white-space:pre-wrap;font:inherit;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px">${esc(waText(d))}</pre><div class="row"><button class="g" onclick="closeM()">Close</button><button class="g" onclick="closeM();waSettings()">Message settings</button><button class="b" onclick="closeM();remind('${d.id}')">Send</button></div></div>`;$('#m').className='on'}
 function reschedule(k,id){const d=S[k].find(x=>x.id==id);if(!d)return;const cur=d.due||'';
